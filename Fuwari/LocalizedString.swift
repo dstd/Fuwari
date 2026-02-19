@@ -22,6 +22,7 @@ enum LocalizedString: String {
     case ShowAll           = "Show shots"
     case HideAll           = "Hide shots"
     case Hide              = "Hide"
+    case ClickThrough      = "Click Through"
     case About             = "About"
     case Save              = "Save"
     case Upload            = "Upload"

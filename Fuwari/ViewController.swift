@@ -20,6 +20,7 @@ class ViewController: NSViewController, NSWindowDelegate {
 
         NotificationCenter.default.addObserver(self, selector: #selector(startCapture), name: Notification.Name(rawValue: Constants.Notification.capture), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(showhide), name: Notification.Name(rawValue: Constants.Notification.showhide), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(updateClickThrough), name: Notification.Name(rawValue: Constants.Notification.clickThrough), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(NSWindowDelegate.windowDidResize(_:)), name: NSWindow.didResizeNotification, object: nil)
         
         oldApp = NSWorkspace.shared.frontmostApplication
@@ -53,6 +54,8 @@ class ViewController: NSViewController, NSWindowDelegate {
             self.createFloatWindow(rect: rect, image: cgImage, spaceMode: spaceMode)
             try? FileManager.default.removeItem(at: imageUrl)
         }
+
+        self.updateClickThrough()
     }
     
     deinit {
@@ -75,6 +78,13 @@ class ViewController: NSViewController, NSWindowDelegate {
         let willShow = windowControllers.contains { !$0.isVisible }
         windowControllers.forEach {
             $0.setIsVisible(willShow)
+        }
+    }
+
+    @objc private func updateClickThrough() {
+        let isClickThrough = UserDefaults.standard.bool(forKey: Constants.UserDefaults.clickThrough)
+        windowControllers.forEach {
+            $0.ignoresMouseEvents = isClickThrough
         }
     }
 

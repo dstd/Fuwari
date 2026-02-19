@@ -17,6 +17,7 @@ class MenuManager: NSObject {
     
     private var captureItem = NSMenuItem()
     private var showhideItem = NSMenuItem()
+    private var clickthroughItem = NSMenuItem()
 
     func configure() {
         if let button = statusItem.button {
@@ -29,10 +30,14 @@ class MenuManager: NSObject {
         showhideItem = NSMenuItem(title: LocalizedString.Hide.value, action: #selector(AppDelegate.showhide), keyEquivalent: "")
         updateKeyCombo(for: .showhide)
         
+        clickthroughItem = NSMenuItem(title: LocalizedString.ClickThrough.value, action: #selector(AppDelegate.toggleClickThrough), keyEquivalent: "")
+        updateClickThrough()
+
         let menu = NSMenu()
         menu.addItem(NSMenuItem(title: LocalizedString.About.value, action: #selector(AppDelegate.openAbout), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: LocalizedString.Preference.value, action: #selector(AppDelegate.openPreferences), keyEquivalent: ","))
+        menu.addItem(clickthroughItem)
         menu.addItem(NSMenuItem.separator())
         menu.addItem(captureItem)
         menu.addItem(showhideItem)
@@ -56,5 +61,9 @@ class MenuManager: NSObject {
 
     func updateShowHide(willShow: Bool) {
         showhideItem.title = willShow ? LocalizedString.ShowAll.value : LocalizedString.HideAll.value
+    }
+
+    func updateClickThrough() {
+        clickthroughItem.state = UserDefaults.standard.bool(forKey: Constants.UserDefaults.clickThrough) ? .on : .off
     }
 }

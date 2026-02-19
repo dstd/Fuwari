@@ -17,11 +17,10 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <customView id="Hz6-mo-xeY">
+        <customView translatesAutoresizingMaskIntoConstraints="NO" id="Hz6-mo-xeY">
             <rect key="frame" x="0.0" y="0.0" width="480" height="268"/>
-            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <textField focusRingType="none" verticalHuggingPriority="750" preferredMaxLayoutWidth="206" translatesAutoresizingMaskIntoConstraints="NO" id="a9e-fC-0im">
+                <textField focusRingType="none" verticalHuggingPriority="750" verticalCompressionResistancePriority="1000" preferredMaxLayoutWidth="206" translatesAutoresizingMaskIntoConstraints="NO" id="a9e-fC-0im">
                     <rect key="frame" x="36" y="232" width="96" height="16"/>
                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" allowsUndo="NO" sendsActionOnEndEditing="YES" title="Capture Mode" id="jWC-e3-dRD">
                         <font key="font" metaFont="systemBold"/>
@@ -29,7 +28,7 @@
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <textField focusRingType="none" verticalHuggingPriority="750" preferredMaxLayoutWidth="206" translatesAutoresizingMaskIntoConstraints="NO" id="c7i-hU-avy">
+                <textField focusRingType="none" verticalHuggingPriority="750" verticalCompressionResistancePriority="1000" preferredMaxLayoutWidth="206" translatesAutoresizingMaskIntoConstraints="NO" id="c7i-hU-avy">
                     <rect key="frame" x="36" y="140" width="57" height="16"/>
                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" allowsUndo="NO" sendsActionOnEndEditing="YES" title="Capture" id="NEc-1j-ZBc">
                         <font key="font" metaFont="systemBold"/>
@@ -37,7 +36,7 @@
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <customView translatesAutoresizingMaskIntoConstraints="NO" id="Stn-ic-cb3" customClass="RecordView" customModule="KeyHolder">
+                <customView verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Stn-ic-cb3" customClass="RecordView" customModule="KeyHolder">
                     <rect key="frame" x="38" y="96" width="404" height="36"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="36" id="lfT-UG-CUX"/>
@@ -55,7 +54,7 @@
                         </userDefinedRuntimeAttribute>
                     </userDefinedRuntimeAttributes>
                 </customView>
-                <textField focusRingType="none" verticalHuggingPriority="750" preferredMaxLayoutWidth="206" translatesAutoresizingMaskIntoConstraints="NO" id="mgV-Su-OKv" userLabel="ShowHide">
+                <textField focusRingType="none" verticalHuggingPriority="750" verticalCompressionResistancePriority="1000" preferredMaxLayoutWidth="206" translatesAutoresizingMaskIntoConstraints="NO" id="mgV-Su-OKv" userLabel="ShowHide">
                     <rect key="frame" x="36" y="64" width="74" height="16"/>
                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" allowsUndo="NO" sendsActionOnEndEditing="YES" title="Show/Hide" id="U5U-Xx-5hU">
                         <font key="font" metaFont="systemBold"/>
@@ -63,7 +62,7 @@
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <customView translatesAutoresizingMaskIntoConstraints="NO" id="cc0-E1-FAa" userLabel="ShowHide View" customClass="RecordView" customModule="KeyHolder">
+                <customView verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="cc0-E1-FAa" userLabel="ShowHide View" customClass="RecordView" customModule="KeyHolder">
                     <rect key="frame" x="38" y="20" width="404" height="36"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="36" id="Egm-Ju-3sq"/>
@@ -81,7 +80,7 @@
                         </userDefinedRuntimeAttribute>
                     </userDefinedRuntimeAttributes>
                 </customView>
-                <popUpButton verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="JXR-x4-KRy">
+                <popUpButton verticalHuggingPriority="750" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="JXR-x4-KRy">
                     <rect key="frame" x="160" y="200" width="286" height="25"/>
                     <popUpButtonCell key="cell" type="push" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" id="k4Y-NV-Un3">
                         <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
@@ -92,7 +91,7 @@
                         <action selector="didSelectCaptureButton:" target="-2" id="Fix-W3-VIt"/>
                     </connections>
                 </popUpButton>
-                <popUpButton verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="osl-9R-LjF">
+                <popUpButton verticalHuggingPriority="750" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="osl-9R-LjF">
                     <rect key="frame" x="160" y="166" width="286" height="25"/>
                     <popUpButtonCell key="cell" type="push" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" id="JHk-Ut-SdH">
                         <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
@@ -103,7 +102,7 @@
                         <action selector="didSelectCaptureButton:" target="-2" id="8YR-gx-wIy"/>
                     </connections>
                 </popUpButton>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="gmK-0o-Ie3">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="gmK-0o-Ie3">
                     <rect key="frame" x="36" y="206" width="71" height="16"/>
                     <textFieldCell key="cell" lineBreakMode="clipping" title="Single Tap:" id="1Ho-k6-oPW">
                         <font key="font" metaFont="system"/>
@@ -111,7 +110,7 @@
                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fID-VR-RSd">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="fID-VR-RSd">
                     <rect key="frame" x="36" y="172" width="77" height="16"/>
                     <textFieldCell key="cell" lineBreakMode="clipping" title="Double Tap:" id="Ddn-pR-cEy">
                         <font key="font" metaFont="system"/>
@@ -124,7 +123,7 @@
                 <constraint firstItem="fID-VR-RSd" firstAttribute="leading" secondItem="c7i-hU-avy" secondAttribute="leading" id="0WA-fa-wOT"/>
                 <constraint firstItem="JXR-x4-KRy" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="gmK-0o-Ie3" secondAttribute="trailing" constant="8" symbolic="YES" id="0tb-ae-eEl"/>
                 <constraint firstItem="Stn-ic-cb3" firstAttribute="top" secondItem="c7i-hU-avy" secondAttribute="bottom" constant="8" symbolic="YES" id="13o-io-ATm"/>
-                <constraint firstItem="a9e-fC-0im" firstAttribute="top" secondItem="Hz6-mo-xeY" secondAttribute="top" constant="20" symbolic="YES" id="1hV-K9-ov9"/>
+                <constraint firstItem="a9e-fC-0im" firstAttribute="top" secondItem="Hz6-mo-xeY" secondAttribute="top" priority="250" constant="20" symbolic="YES" id="1hV-K9-ov9"/>
                 <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="a9e-fC-0im" secondAttribute="trailing" constant="20" symbolic="YES" id="3LL-Oo-yLv"/>
                 <constraint firstItem="JXR-x4-KRy" firstAttribute="leading" secondItem="osl-9R-LjF" secondAttribute="leading" id="3Sg-DJ-laL"/>
                 <constraint firstItem="cc0-E1-FAa" firstAttribute="top" secondItem="mgV-Su-OKv" secondAttribute="bottom" constant="8" symbolic="YES" id="4wT-p5-rbQ"/>

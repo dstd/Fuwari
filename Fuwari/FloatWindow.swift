@@ -88,6 +88,7 @@ class FloatWindow: NSWindow {
         contentView?.layer?.contents = image
         minSize = NSMakeSize(30, 30)
         animationBehavior = NSWindow.AnimationBehavior.alertPanel
+        ignoresMouseEvents = UserDefaults.standard.bool(forKey: Constants.UserDefaults.clickThrough)
         
         popUpLabel = NSTextField(frame: NSRect(x: 10, y: 10, width: 120, height: 26))
         popUpLabel.textColor = .white

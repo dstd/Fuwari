@@ -29,4 +29,9 @@ class GeneralPreferenceViewController: NSViewController {
     private func toPercentageString(_ value: Float) -> String {
         return String(Int(value * 100)) + "%"
     }
+
+    @IBAction func toggleClickThrough(_ sender: Any) {
+        MenuManager.shared.updateClickThrough()
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: Constants.Notification.clickThrough), object: nil)
+    }
 }

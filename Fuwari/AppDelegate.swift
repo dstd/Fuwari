@@ -59,6 +59,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: Constants.Notification.showhide), object: nil)
     }
     
+    @objc func toggleClickThrough() {
+        let willClickThrough = !UserDefaults.standard.bool(forKey: Constants.UserDefaults.clickThrough)
+        UserDefaults.standard.set(willClickThrough, forKey: Constants.UserDefaults.clickThrough)
+
+        MenuManager.shared.updateClickThrough()
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: Constants.Notification.clickThrough), object: nil)
+    }
+    
     @objc func quit() {
         NSApp.terminate(nil)
     }

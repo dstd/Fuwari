@@ -79,6 +79,7 @@ class FloatWindow: NSWindow {
         super.init(contentRect: contentRect, styleMask: style, backing: bufferingType, defer: flag)
         contentView = FloatView(frame: contentRect)
         originalRect = contentRect
+        aspectRatio = contentRect.size
         self.spaceMode = spaceMode
         collectionBehavior = spaceMode.getCollectionBehavior()
         level = .floating
@@ -150,6 +151,7 @@ class FloatWindow: NSWindow {
         menu?.addItem(NSMenuItem(title: LocalizedString.Close.value, action: #selector(closeWindow), keyEquivalent: "w"))
         
         fadeWindow(isIn: true)
+        applyAspect()
     }
     
     override func setIsVisible(_ flag: Bool) {
@@ -164,6 +166,18 @@ class FloatWindow: NSWindow {
         showPopUp(text: "\(Int(windowScale * 100))%")
     }
     
+    private func applyAspect() {
+        if UserDefaults.standard.bool(forKey: Constants.UserDefaults.keepAspect) == NSEvent.modifierFlags.contains(.control) {
+            self.resizeIncrements = NSSize(width: 1.0, height: 1.0)
+        } else {
+            self.aspectRatio = frame.size
+        }
+    }
+
+    override func flagsChanged(with event: NSEvent) {
+        applyAspect()
+    }
+
     override func keyDown(with event: NSEvent) {
         guard let key = Sauce.shared.key(for: Int(event.keyCode)) else { return }
 
@@ -430,6 +444,7 @@ class FloatWindow: NSWindow {
         })
     }
 }
+
 extension FloatWindow: NSDraggingSource {
     func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
         return NSDragOperation.copy

@@ -21,6 +21,7 @@ struct Constants {
         static let uploadConfirmationItem    = "uploadConfirmationItem"
         static let clickThrough              = "clickThroughMode"
         static let closeConfirmation         = "closeConfirmation"
+        static let keepAspect                = "keepAspect"
         static let captureKeyCombo           = "captureKeyCombo"
         static let showhideKeyCombo          = "showhideKeyCombo"
         static let movingOpacity             = "movingOpacity"

@@ -72,6 +72,8 @@ class FloatWindow: NSWindow {
     private let buttonOpacity = CGFloat(0.5)
     private let buttonOpacityDuration = TimeInterval(0.3)
     
+    private var inDragging = false
+
     init(contentRect: NSRect, styleMask style: NSWindow.StyleMask = [.borderless, .resizable], backing bufferingType: NSWindow.BackingStoreType = .buffered, defer flag: Bool = false, image: CGImage, spaceMode: SpaceMode) {
         super.init(contentRect: contentRect, styleMask: style, backing: bufferingType, defer: flag)
         contentView = FloatView(frame: contentRect)
@@ -254,6 +256,7 @@ class FloatWindow: NSWindow {
     }
   
     override func mouseDown(with event: NSEvent) {
+        inDragging = true
         let movingOpacity = defaults.float(forKey: Constants.UserDefaults.movingOpacity)
         if movingOpacity < 1 {
             alphaValue = CGFloat(movingOpacity)
@@ -263,6 +266,7 @@ class FloatWindow: NSWindow {
     }
     
     override func mouseUp(with event: NSEvent) {
+        inDragging = false
         alphaValue = windowOpacity
         closeButton.alphaValue = buttonOpacity
         spaceButton.alphaValue = buttonOpacity
@@ -394,5 +398,38 @@ class FloatWindow: NSWindow {
             }
             completion?()
         })
+    }
+}
+extension FloatWindow: NSDraggingSource {
+    func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
+        return NSDragOperation.copy
+    }
+
+    func ignoreModifierKeys(for session: NSDraggingSession) -> Bool {
+        return true
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        guard event.modifierFlags.contains(.control) else { return }
+        guard inDragging else { return }
+        inDragging = false
+        self.mouseUp(with: event)
+
+        guard let contentView = self.contentView,
+              let image = contentView.layer?.contents
+              else { return }
+
+        let cgImage = image as! CGImage
+        let previewRect = NSRect(x: 0, y: 0, width: cgImage.width, height: cgImage.height)
+            .fitTo(atMost: 100.0)
+
+        guard let imageData = NSBitmapImageRep(cgImage: cgImage).representation(using: .tiff, properties: [:]) else { return }
+        let pasteboardItem = NSPasteboardItem()
+        pasteboardItem.setData(imageData, forType: .tiff)
+
+        let draggingItem = NSDraggingItem(pasteboardWriter: pasteboardItem)
+        draggingItem.setDraggingFrame(previewRect, contents: cgImage)
+
+        contentView.beginDraggingSession(with: [draggingItem], event: event, source: self)
     }
 }

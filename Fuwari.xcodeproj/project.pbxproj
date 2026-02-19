@@ -3,11 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 52;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		30C4E09427CEC8B900EBDCBB /* Regex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C4E09327CEC8B900EBDCBB /* Regex.swift */; };
+		7CBD99002F47BD9100A2D527 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CBD98FF2F47BD7800A2D527 /* Extensions.swift */; };
 		BE103A372845E59E005CA1A0 /* SpaceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE103A362845E59E005CA1A0 /* SpaceMode.swift */; };
 		BE103A5428467356005CA1A0 /* LaunchAtLogin in Frameworks */ = {isa = PBXBuildFile; productRef = BE103A5328467356005CA1A0 /* LaunchAtLogin */; };
 		BE23E42F1DFA1623004DA6B7 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE23E42E1DFA1623004DA6B7 /* Constants.swift */; };
@@ -60,6 +61,7 @@
 
 /* Begin PBXFileReference section */
 		30C4E09327CEC8B900EBDCBB /* Regex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Regex.swift; sourceTree = "<group>"; };
+		7CBD98FF2F47BD7800A2D527 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		BE103A362845E59E005CA1A0 /* SpaceMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaceMode.swift; sourceTree = "<group>"; };
 		BE103A50284645E5005CA1A0 /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
 		BE23E42E1DFA1623004DA6B7 /* Constants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
@@ -174,6 +176,7 @@
 		BEF580011DFD945A006595B6 /* Utility */ = {
 			isa = PBXGroup;
 			children = (
+				7CBD98FF2F47BD7800A2D527 /* Extensions.swift */,
 				BE23E42E1DFA1623004DA6B7 /* Constants.swift */,
 				BE5896A01DFCED26007CE7AC /* LocalizedString.swift */,
 				30C4E09327CEC8B900EBDCBB /* Regex.swift */,
@@ -335,6 +338,7 @@
 				BE5BE7A41E065D7800820201 /* HotKeyManager.swift in Sources */,
 				BE5896A11DFCED26007CE7AC /* LocalizedString.swift in Sources */,
 				BEC844F71DED859300A4A57A /* AppDelegate.swift in Sources */,
+				7CBD99002F47BD9100A2D527 /* Extensions.swift in Sources */,
 				CA72BCDB25FB6F3F0041CB0D /* GeneralPreferenceViewController.swift in Sources */,
 				BE9777ED1E0E613700E5934F /* UserDefaults+ArchiveData.swift in Sources */,
 				BE23E42F1DFA1623004DA6B7 /* Constants.swift in Sources */,

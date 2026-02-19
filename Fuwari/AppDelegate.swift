@@ -22,6 +22,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         defaults.register(defaults: [Constants.UserDefaults.movingOpacity: 0.7])
         defaults.register(defaults: [Constants.UserDefaults.uploadConfirmationItem: true])
         defaults.register(defaults: [Constants.UserDefaults.suppressAlertForLoginItem: false])
+        defaults.register(defaults: [Constants.UserDefaults.closeConfirmation: true])
     }
     
     func applicationDidFinishLaunching(_ aNotification: Notification) {

@@ -20,6 +20,7 @@ struct Constants {
         static let suppressAlertForLoginItem = "suppressAlertForLoginItem"
         static let uploadConfirmationItem    = "uploadConfirmationItem"
         static let clickThrough              = "clickThroughMode"
+        static let closeConfirmation         = "closeConfirmation"
         static let captureKeyCombo           = "captureKeyCombo"
         static let showhideKeyCombo          = "showhideKeyCombo"
         static let movingOpacity             = "movingOpacity"

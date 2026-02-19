@@ -373,6 +373,22 @@ class FloatWindow: NSWindow {
     }
 
     @objc private func closeWindow() {
+        if (UserDefaults.standard.bool(forKey: Constants.UserDefaults.closeConfirmation)) {
+            let alert = NSAlert()
+            alert.alertStyle = .critical
+            alert.messageText = LocalizedString.CloseConfirm.value
+            alert.addButton(withTitle: LocalizedString.Yes.value)
+            alert.addButton(withTitle: LocalizedString.Cancel.value)
+
+            let response = alert.runModal()
+            switch response {
+            case .alertSecondButtonReturn:
+                return
+            default:
+                break
+            }
+        }
+
         floatDelegate?.close(floatWindow: self)
     }
     

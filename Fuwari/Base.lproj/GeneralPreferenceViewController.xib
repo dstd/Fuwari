@@ -82,11 +82,23 @@
                         <binding destination="cXb-94-lz3" name="value" keyPath="values.clickThroughMode" id="De8-2X-6dd"/>
                     </connections>
                 </button>
+                <button verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="MHQ-qj-SR6">
+                    <rect key="frame" x="36" y="19" width="181" height="18"/>
+                    <buttonCell key="cell" type="check" title="Confirm on closing a shot" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="q8r-Jf-sgH">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="cXb-94-lz3" name="value" keyPath="values.closeConfirmation" id="kqf-jg-poq"/>
+                    </connections>
+                </button>
             </subviews>
             <constraints>
+                <constraint firstItem="MHQ-qj-SR6" firstAttribute="leading" secondItem="Qim-8g-SjJ" secondAttribute="leading" id="0VU-f0-fz0"/>
                 <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="faj-da-RwZ" secondAttribute="trailing" constant="20" symbolic="YES" id="8kw-ik-m8f"/>
                 <constraint firstItem="faj-da-RwZ" firstAttribute="leading" secondItem="ZmK-IC-ILU" secondAttribute="leading" id="BaH-a5-qSw"/>
                 <constraint firstItem="bFh-py-eKo" firstAttribute="leading" secondItem="2mp-2z-TVd" secondAttribute="leading" id="DZp-uA-oUp"/>
+                <constraint firstAttribute="bottom" secondItem="MHQ-qj-SR6" secondAttribute="bottom" constant="20" symbolic="YES" id="EnG-V6-hT1"/>
                 <constraint firstItem="ZmK-IC-ILU" firstAttribute="top" secondItem="dif-Ja-6qb" secondAttribute="bottom" constant="8" symbolic="YES" id="EoN-J4-eiW"/>
                 <constraint firstItem="dif-Ja-6qb" firstAttribute="top" secondItem="rLE-OL-M9s" secondAttribute="top" constant="20" symbolic="YES" id="H2I-0w-0bd"/>
                 <constraint firstItem="faj-da-RwZ" firstAttribute="top" secondItem="ZmK-IC-ILU" secondAttribute="bottom" constant="16" id="IAq-UJ-v8c"/>
@@ -100,8 +112,10 @@
                 <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="dif-Ja-6qb" secondAttribute="trailing" constant="20" symbolic="YES" id="cph-iZ-3tr"/>
                 <constraint firstItem="2mp-2z-TVd" firstAttribute="top" secondItem="bFh-py-eKo" secondAttribute="bottom" constant="8" symbolic="YES" id="ezg-y4-DSU"/>
                 <constraint firstItem="vIe-70-g9r" firstAttribute="centerY" secondItem="2mp-2z-TVd" secondAttribute="centerY" id="f5N-N5-b2L"/>
+                <constraint firstItem="MHQ-qj-SR6" firstAttribute="top" secondItem="Qim-8g-SjJ" secondAttribute="bottom" constant="16" id="fjf-oX-lpB"/>
                 <constraint firstAttribute="trailing" secondItem="vIe-70-g9r" secondAttribute="trailing" constant="123" id="hbX-rq-kJg"/>
                 <constraint firstItem="vIe-70-g9r" firstAttribute="leading" secondItem="2mp-2z-TVd" secondAttribute="trailing" constant="10" id="khP-Rs-XbY"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="MHQ-qj-SR6" secondAttribute="trailing" constant="20" symbolic="YES" id="tS1-bf-B33"/>
                 <constraint firstItem="Qim-8g-SjJ" firstAttribute="top" secondItem="2mp-2z-TVd" secondAttribute="bottom" constant="16" id="ti6-aW-bNN"/>
                 <constraint firstItem="vIe-70-g9r" firstAttribute="bottom" secondItem="2mp-2z-TVd" secondAttribute="bottom" id="uJJ-Hb-TEa"/>
             </constraints>

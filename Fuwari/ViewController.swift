@@ -19,6 +19,7 @@ class ViewController: NSViewController, NSWindowDelegate {
         super.viewDidLoad()
 
         NotificationCenter.default.addObserver(self, selector: #selector(startCapture), name: Notification.Name(rawValue: Constants.Notification.capture), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(showhide), name: Notification.Name(rawValue: Constants.Notification.showhide), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(NSWindowDelegate.windowDidResize(_:)), name: NSWindow.didResizeNotification, object: nil)
         
         oldApp = NSWorkspace.shared.frontmostApplication
@@ -56,6 +57,7 @@ class ViewController: NSViewController, NSWindowDelegate {
     
     deinit {
         NotificationCenter.default.removeObserver(self, name: Notification.Name(rawValue: Constants.Notification.capture), object: nil)
+        NotificationCenter.default.removeObserver(self, name: Notification.Name(rawValue: Constants.Notification.showhide), object: nil)
     }
     
     private func createFloatWindow(rect: NSRect, image: CGImage, spaceMode: SpaceMode) {
@@ -69,6 +71,13 @@ class ViewController: NSViewController, NSWindowDelegate {
         ScreenshotManager.shared.startCapture(spaceMode: .all)
     }
     
+    @objc private func showhide(_ notification: Notification) {
+        let willShow = windowControllers.contains { !$0.isVisible }
+        windowControllers.forEach {
+            $0.setIsVisible(willShow)
+        }
+    }
+
     func windowDidResize(_ notification: Notification) {
         windowControllers.filter {$0 .isKeyWindow}.first?.windowDidResize(notification)
     }
@@ -112,5 +121,10 @@ extension ViewController: FloatDelegate {
                 CGImageDestinationFinalize(destination)
             }
         }
+    }
+
+    func become(visible: Bool) {
+        let willShow = windowControllers.contains { !$0.isVisible }
+        MenuManager.shared.updateShowHide(willShow: willShow)
     }
 }

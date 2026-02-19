@@ -20,12 +20,19 @@ class ShortcutsPreferenceViewController: NSViewController {
         }
     }
     
+    @IBOutlet private weak var showhideShortcutRecordView: RecordView! {
+        didSet {
+            showhideShortcutRecordView.tintColor = .main
+        }
+    }
+    
     @IBOutlet private weak var singleTapCaptureButton: NSPopUpButton!
     @IBOutlet private weak var doubleTapCaptureButton: NSPopUpButton!
             
     override func loadView() {
         super.loadView()
         captureShortcutRecordView.delegate = self
+        showhideShortcutRecordView.delegate = self
         prepareHotKeys()
         
         defaults.register(defaults: [Constants.UserDefaults.singleTapCaptureMode: SpaceMode.all.rawValue])
@@ -50,8 +57,8 @@ class ShortcutsPreferenceViewController: NSViewController {
 
 private extension ShortcutsPreferenceViewController {
     func prepareHotKeys() {
-        
-        captureShortcutRecordView.keyCombo = HotKeyManager.shared.captureKeyCombo
+        captureShortcutRecordView.keyCombo = HotKeyManager.shared.keyCombo(for: .capture)
+        showhideShortcutRecordView.keyCombo = HotKeyManager.shared.keyCombo(for: .showhide)
     }
 }
 
@@ -67,7 +74,9 @@ extension ShortcutsPreferenceViewController: RecordViewDelegate {
     func recordViewDidClearShortcut(_ recordView: RecordView) {
         switch recordView {
         case captureShortcutRecordView:
-            HotKeyManager.shared.registerHotKey(keyCombo: nil)
+            HotKeyManager.shared.set(keyCombo: nil, for: .capture)
+        case showhideShortcutRecordView:
+            HotKeyManager.shared.set(keyCombo: nil, for: .showhide)
         default: break
         }
     }
@@ -75,7 +84,9 @@ extension ShortcutsPreferenceViewController: RecordViewDelegate {
     func recordView(_ recordView: RecordView, didChangeKeyCombo keyCombo: KeyCombo?) {
         switch recordView {
         case captureShortcutRecordView:
-            HotKeyManager.shared.registerHotKey(keyCombo: keyCombo)
+            HotKeyManager.shared.set(keyCombo: keyCombo, for: .capture)
+        case showhideShortcutRecordView:
+            HotKeyManager.shared.set(keyCombo: keyCombo, for: .showhide)
         default: break
         }
     }

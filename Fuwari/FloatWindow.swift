@@ -12,6 +12,7 @@ import Sauce
 import Carbon
 
 protocol FloatDelegate: AnyObject {
+    func become(visible: Bool)
     func save(floatWindow: FloatWindow, image: CGImage)
     func close(floatWindow: FloatWindow)
 }
@@ -144,11 +145,17 @@ class FloatWindow: NSWindow {
         menu?.addItem(allSpaceMenuItem)
         menu?.addItem(currentSpaceMenuItem)
         menu?.addItem(NSMenuItem.separator())
+        menu?.addItem(NSMenuItem(title: LocalizedString.Hide.value, action: #selector(hideWindow), keyEquivalent: "h"))
         menu?.addItem(NSMenuItem(title: LocalizedString.Close.value, action: #selector(closeWindow), keyEquivalent: "w"))
         
         fadeWindow(isIn: true)
     }
     
+    override func setIsVisible(_ flag: Bool) {
+        super.setIsVisible(flag)
+        floatDelegate?.become(visible: flag)
+    }
+
     func windowDidResize(_ notification: Notification) {
         windowScale = frame.width > frame.height ? frame.height / originalRect.height : frame.width / originalRect.width
         closeButton.frame = NSRect(x: 4, y: frame.height - 20, width: 16, height: 16)
@@ -211,6 +218,8 @@ class FloatWindow: NSWindow {
                 zoomInWindow()
             case .minus, .keypadMinus:
                 zoomOutWindow()
+            case .h:
+                hideWindow()
             case .w:
                 closeWindow()
             default:
@@ -358,6 +367,10 @@ class FloatWindow: NSWindow {
         spaceMode = spaceMode == .all ? .current : .all
     }
     
+    @objc private func hideWindow() {
+        self.setIsVisible(false)
+    }
+
     @objc private func closeWindow() {
         floatDelegate?.close(floatWindow: self)
     }

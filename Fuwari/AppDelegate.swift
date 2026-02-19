@@ -55,6 +55,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: Constants.Notification.capture), object: nil)
     }
     
+    @objc func showhide() {
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: Constants.Notification.showhide), object: nil)
+    }
+    
     @objc func quit() {
         NSApp.terminate(nil)
     }

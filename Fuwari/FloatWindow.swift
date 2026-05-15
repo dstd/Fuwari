@@ -74,6 +74,7 @@ class FloatWindow: NSWindow {
     private let buttonOpacityDuration = TimeInterval(0.3)
     
     private var inDragging = false
+    private var tempFileURL: URL?
 
     init(contentRect: NSRect, styleMask style: NSWindow.StyleMask = [.borderless, .resizable], backing bufferingType: NSWindow.BackingStoreType = .buffered, defer flag: Bool = false, image: CGImage, spaceMode: SpaceMode) {
         super.init(contentRect: contentRect, styleMask: style, backing: bufferingType, defer: flag)
@@ -468,13 +469,59 @@ extension FloatWindow: NSDraggingSource {
         let previewRect = NSRect(x: 0, y: 0, width: cgImage.width, height: cgImage.height)
             .fitTo(atMost: 100.0)
 
-        guard let imageData = NSBitmapImageRep(cgImage: cgImage).representation(using: .tiff, properties: [:]) else { return }
         let pasteboardItem = NSPasteboardItem()
-        pasteboardItem.setData(imageData, forType: .tiff)
+        let imageRep = NSBitmapImageRep(cgImage: cgImage)
+        _ = pasteboardItem.add(image: imageRep, as: .tiff)
+        let pngData = pasteboardItem.add(image: imageRep, as: .png)
+        pasteboardItem.setData(Data(), forType: .fileURL)
+
+        if let pngData = pngData, let tempURL = createTemporaryFile(with: pngData, filename: ".png") {
+            self.tempFileURL = tempURL
+            pasteboardItem.setData(tempURL.dataRepresentation, forType: .fileURL)
+        }
 
         let draggingItem = NSDraggingItem(pasteboardWriter: pasteboardItem)
         draggingItem.setDraggingFrame(previewRect, contents: cgImage)
 
         contentView.beginDraggingSession(with: [draggingItem], event: event, source: self)
+    }
+
+    private func createTemporaryFile(with data: Data, filename: String) -> URL? {
+        deleteTemporaryFile()
+
+        let tempDirectory = FileManager.default.temporaryDirectory
+        let fileURL = tempDirectory.appendingPathComponent(UUID().uuidString + "_" + filename)
+        do {
+            try data.write(to: fileURL)
+            return fileURL
+        } catch {
+            print("Ошибка записи временного файла: \(error)")
+            return nil
+        }
+    }
+
+    private func deleteTemporaryFile() {
+        guard let url = tempFileURL else { return }
+        do {
+            try FileManager.default.removeItem(at: url)
+            tempFileURL = nil
+            print("Временный файл удалён: \(url.lastPathComponent)")
+        } catch {
+            print("Не удалось удалить временный файл: \(error)")
+        }
+    }
+}
+
+extension NSPasteboardItem {
+    func add(image imageRep: NSBitmapImageRep, as storageType: NSBitmapImageRep.FileType) -> Data? {
+        guard let imageData = imageRep.representation(using: storageType, properties: [:]) else { return nil }
+        let pasteType: NSPasteboard.PasteboardType
+        switch storageType {
+        case .tiff: pasteType = .tiff
+        case .png: pasteType = .png
+        default: return nil
+        }
+        self.setData(imageData, forType: pasteType)
+        return imageData
     }
 }
